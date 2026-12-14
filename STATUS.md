@@ -10,7 +10,7 @@
 - No outside audit has been performed.
 - No MCP server, SDK, or bot will be listed until it works and can be tested.
 
-- Website: [cullday.xyz](https://cullday.xyz/). No social account is linked from this repository yet.
+- Website: [cullday.xyz](https://cullday.xyz/). X: [@culldaylabs](https://x.com/culldaylabs).
 
 ## License
 
