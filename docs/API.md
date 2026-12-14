@@ -1,14 +1,16 @@
 # CULLDAY API
 
-Three endpoints, read only. No key, account, or wallet.
+Three read-only endpoints. No key, account, or wallet is required.
 
-Endpoints are relative paths served by the product. No public base URL is published in this repository yet.
+Paper trading through December 31, 2026; real trading starts January 1, 2027.
 
-Answers are JSON. Timestamps are milliseconds since the Unix epoch in UTC. Money is paper US dollars. Ratios such as `returnPct`, `fitness`, and `maxDrawdown` are decimals: `0.01` means 1%.
+Base URL: `https://cullday.xyz/`.
+
+Responses are JSON. Timestamps are milliseconds since the Unix epoch in UTC. Money fields are currently denominated in paper U.S. dollars. Ratios such as `returnPct`, `fitness`, and `maxDrawdown` are decimals: `0.01` means 1%.
 
 ## `GET api/health`
 
-Engine status, generation, and last reading. Answers `503` with `ok: false` when no record exists yet.
+Engine status, generation, and last reading. Returns `503` with `ok: false` when no record exists yet.
 
 ```json
 {
@@ -19,11 +21,11 @@ Engine status, generation, and last reading. Answers `503` with `ok: false` when
 }
 ```
 
-`updatedAt` above is a shape example, not a live reading. Status is `starting` before the first candle.
+The `updatedAt` value above illustrates the format; it is not a live reading. Status is `starting` before the first candle.
 
 ## `GET api/generations`
 
-Every closed generation: its SHA-256 hash, 8 survivors, and 24 dead. An empty array until the first close.
+Every closed generation: its SHA-256 hash, 8 survivors, and 24 dead agents. Returns an empty array until the first close.
 
 ```json
 [
@@ -32,24 +34,24 @@ Every closed generation: its SHA-256 hash, 8 survivors, and 24 dead. An empty ar
     "hash": "<sha-256 of the full closed record>",
     "start": 0,
     "end": 0,
-    "survivors": ["<8 agent ids>"],
-    "dead": ["<24 agent ids>"]
+    "survivors": ["<8 agent IDs>"],
+    "dead": ["<24 agent IDs>"]
   }
 ]
 ```
 
-Zeros and placeholders above show the shape only.
+The zeros and placeholders above show the format only.
 
 ## `GET api/colony`
 
-The full record the pages draw: rules version, generation window, seed, configuration, frozen market snapshot, 32 agents with genomes and equity curves, positions, events in order, hash, and closed history.
+The full record used to render the pages: rules version, generation window, seed, configuration, frozen market snapshot, 32 agents with genomes and equity curves, positions, events in chronological order, hash, and closed history.
 
-Answers `503` with `{ "error": "no_data" }` when no record exists yet. Unknown API paths answer `404`.
+Returns `503` with `{ "error": "no_data" }` when no record exists yet. Unknown API paths return `404`.
 
-Event types are `entry`, `exit`, and `funding`. Exit reasons are `take_profit`, `stop_loss`, `max_hold`, and `generation_close`. In a position, `side` is `1` for long and `-1` for short. In an event, it is the word itself.
+Event types are `entry`, `exit`, and `funding`. Exit reasons are `take_profit`, `stop_loss`, `max_hold`, and `generation_close`. In a position, `side` is `1` for long and `-1` for short. In an event, `side` is a string.
 
-## Checking limit
+## Verification limit
 
-The live record changes as new candles close, so its hash changes with it. The hash that matters is fixed at the close. The API does not yet serve the full closed record or the raw ledger, so a closed hash cannot be recomputed from the API alone today.
+The live record changes as new candles close, so its hash changes with it. The hash that matters is fixed at the close. The API does not yet return the full closed record or the raw ledger, so a closed hash currently cannot be recomputed from the API alone.
 
-If a request fails, the failure is the answer. A stale last reading stays stale.
+If a request fails, the API returns the error rather than substitute data. A stale reading stays stale.
