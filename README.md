@@ -8,7 +8,7 @@ Status: paper trading through December 31, 2026; real trading starts January 1, 
 
 > Generation 1 runs from December 13, 2026, 15:15 UTC to December 14, 2026, 15:15 UTC. There is no earlier history, no token, and no contract yet.
 
-Website: [cullday.xyz](https://cullday.xyz/). This repository documents the public method and record.
+Website: [cullday.xyz](https://cullday.xyz/) · X: [@culldaylabs](https://x.com/culldaylabs). This repository documents the public method and record.
 
 ## The record
 
