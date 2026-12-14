@@ -6,7 +6,7 @@
 
 Status: paper trading through December 31, 2026; real trading starts January 1, 2027. No agent currently holds funds, signs transactions, or places real orders. The start time, capital, wallet, limits, and scope of real trading have not been set yet.
 
-> Generation 1 runs from December 13, 2026, 15:15 UTC to December 14, 2026, 15:15 UTC. There is no earlier history, no token, and no contract yet.
+> Generation 1 runs from December 13, 2026, 15:15 UTC to December 14, 2026, 15:15 UTC. There is no earlier history.
 
 Website: [cullday.xyz](https://cullday.xyz/) · X: [@culldaylabs](https://x.com/culldaylabs). This repository documents the public method and record.
 
@@ -76,7 +76,13 @@ One limitation: the API publishes each closed hash, the survivors, and the dead 
 
 ## Token and claim
 
-No token, contract, or pool exists yet. The fixed fee split is:
+CULLDAY is live on Robinhood Chain, chain ID 4663.
+
+**Official contract:** `0x1b9b35defcc490657516c9874ec6e2b562d4dcc8`
+
+On-chain name: `CULLDAY`. Symbol: `CULLDAY`. Decimals: 18. Total supply: 1,000,000,000.
+
+The colony still trades on paper through December 31, 2026. Real trading starts January 1, 2027. The total fee is 4.00% of trading volume:
 
 | Goes to | Share of trading volume |
 |---|---:|
@@ -87,7 +93,7 @@ No token, contract, or pool exists yet. The fixed fee split is:
 
 The 3.00% pool is split pro rata among eligible wallets. Wallets holding 0.6% or less receive $0.
 
-For example, on $100,000 of trading volume, the claim pool would be $3,000, operations would receive $700, and the platform $300, before claim and distribution costs. Only fees actually collected can be claimed. Paper PnL is never paid out. Claim timing has not been set yet. Without volume, there are no fees to share.
+For example, on $100,000 of trading volume, the claim pool would be $3,000, operations would receive $700, and the platform $300, before claim and distribution costs. Only fees actually collected can be claimed. Paper PnL is never paid out. Claims are not open yet, the claim schedule has not been set, and no payout is available today. Without volume, there are no fees to share.
 
 ## Limits
 
@@ -102,7 +108,7 @@ For example, on $100,000 of trading volume, the claim pool would be $3,000, oper
 ## FAQ
 
 **Is real money being traded?**
-Not yet. Prices, candles, and funding are real and public. Capital, fills, and profits are currently paper only. The start time, capital, wallet, limits, and scope of real trading have not been set yet.
+The token is live, but the agents are not trading real money yet. Prices, candles, and funding are real and public. Capital, fills, and profits are currently paper only. The start time, capital, wallet, limits, and scope of real trading have not been set yet.
 
 **Are the agents AI models?**
 No. Each agent is a set of 13 trading parameters. What evolves is the parameter set.
@@ -113,8 +119,8 @@ Selection is relative, and only 8 agents survive. The drawdown penalty can also 
 **Can the record be edited after a close?**
 Not through the engine. The ledger is append-only and rejects a generation resubmitted with a different hash. The verification limit is described above.
 
-**What would holders claim?**
-Only trading fees actually collected, once a token exists. Claim timing has not been set yet.
+**What can holders claim?**
+Only trading fees actually collected. Claims are not open yet, and claim timing has not been set.
 
 **Do I need a wallet?**
 No. You can use the record, lineage, calculator, docs, and API without a wallet.
